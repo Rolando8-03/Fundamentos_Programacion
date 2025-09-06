@@ -1,0 +1,6 @@
+print("Bienvenido")
+num1=int(input("Escribe el primer número entero: "))
+num2=int(input("Escribe el segundo número entero: "))
+num3=int(input("Escribe el tercer número entero: "))
+num4=round((num1+num2+num3)/3,2)
+print("El promedio de los tres números enteros es:", num4)

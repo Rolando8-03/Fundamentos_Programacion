@@ -1,0 +1,12 @@
+print("Bienvenido")
+num1=float(input("Escriba el presupuesto anual del hospital: $"))
+print("El presupuesto se dividirá entre las 3 áreas del hospital")
+if num1 < 0:
+    print("No puedes escribir una cantidad negativa")
+    exit()
+num2=round(num1*0.37,2)
+num3=round(num1*0.42,2)
+num4=round(num1*0.21,2)
+print("El área de Urgencias recibirá: $",num2)
+print("El área de Pediatría recibirá: $",num3)
+print("El área de Traumatología recibirá: $",num4)

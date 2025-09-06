@@ -1,0 +1,21 @@
+print("Bienvenido")
+x=str(input("Escriba su nombre: "))
+num1=int(input("Escriba las horas trabajadas: "))
+if num1<0:
+    print("No existen las horas negativas")
+    exit()
+num2=float(input("Escriba el precio que cobra por hora: $"))
+if num2<0:
+    print("No existen las cantidades negativas")
+    exit()
+num3=num1*num2
+num5=round(num3*0.05)
+num4=round(num3-num5)
+print("\n--- RESUMEN LABORAL ---")
+print("\n")
+print("Nombre:",x)
+print("Horas trabajadas:",num1)
+print("Precio por hora: $",num2)
+print("Sueldo bruto: $",num3)
+print("Descuento de renta: $",num5)
+print("Sueldo a cobrar: $",num4)

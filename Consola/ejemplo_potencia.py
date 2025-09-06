@@ -1,0 +1,5 @@
+print("Bienvenido")
+num1=int(input("Escriba la base: "))
+num2=int(input("Escriba la exponente: "))
+num3=int(num1**num2)
+print("La potencia es:", num3)
