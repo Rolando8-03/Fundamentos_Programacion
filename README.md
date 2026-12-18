@@ -21,3 +21,5 @@ python Consola/adivinar_numero.py
 ```
 
 Para la batalla naval, ejecuta `python Avanzados/battleship_tkinter.py` con una instalación de Python que incluya Tkinter. Los scripts avanzados que importen bibliotecas de terceros requieren instalar esas dependencias antes de ejecutarlos.
+
+[PIGEEM](https://github.com/Rolando8-03/PIGEEM) reúne la tienda, las horas por proyecto, la facturación y la gestión de pedidos. En Inventario SQLite podés registrar productos, entradas y salidas. Las cantidades al mínimo se marcan en amarillo y el listado se puede exportar a CSV.
