@@ -22,16 +22,29 @@ class BatallaNavalIsometrica:
     def __init__(self, root):
         self.root = root
         self.root.title("Batalla Naval - Vista Isométrica")
+        controls = tk.Frame(root, padx=12, pady=8)
+        controls.pack(fill="x")
+        self.estado = tk.StringVar()
+        tk.Label(controls, textvariable=self.estado).pack(side="left")
+        tk.Button(controls, text="Nueva partida", command=self.reiniciar).pack(side="right")
         self.canvas = tk.Canvas(root, width=700, height=600, bg="lightblue")
         self.canvas.pack()
+        self.canvas.bind("<Button-1>", self.disparo)
+        self.reiniciar()
 
+    def reiniciar(self):
+        self.canvas.delete("all")
         self.matriz = [["agua" for _ in range(TAM_TABLERO)] for _ in range(TAM_TABLERO)]
         self.barcos_restantes = sum(BARCOS.values())
-        self.casillas_id = {}  # para detectar qué casilla se ha hecho clic
-
+        self.disparos = 0
+        self.casillas_id = {}
         self.colocar_barcos()
         self.dibujar_tablero()
-        self.canvas.bind("<Button-1>", self.disparo)
+        self.actualizar_estado()
+
+    def actualizar_estado(self):
+        aciertos = sum(BARCOS.values()) - self.barcos_restantes
+        self.estado.set(f"Disparos: {self.disparos}  Aciertos: {aciertos}  Fallos: {self.disparos - aciertos}")
 
     def colocar_barcos(self):
         for nombre, tam in BARCOS.items():
@@ -66,6 +79,8 @@ class BatallaNavalIsometrica:
                 self.casillas_id[id_casilla] = (i, j)
 
     def disparo(self, evento):
+        if self.barcos_restantes == 0:
+            return
         clic_x, clic_y = evento.x, evento.y
         casilla_seleccionada = None
 
@@ -100,6 +115,8 @@ class BatallaNavalIsometrica:
                 (x - TAM_CASILLA, y + TAM_CASILLA // 2),
             ]
             self.canvas.create_polygon(puntos, outline="black", fill=color)
+            self.disparos += 1
+            self.actualizar_estado()
 
     def punto_en_poligono(self, x, y, poligono):
         n = len(poligono)
